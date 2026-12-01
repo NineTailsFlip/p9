@@ -7,7 +7,7 @@ The dialer and calls for Android phones with a keypad and no touchscreen.
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
 P9 is [NineTailsFlip](https://github.com/NineTailsFlip)'s fork of P9 from Timo Furrer's
-[Nine suite](https://nine.furrer.life). It keeps upstream's look — one column of plain text on black, a numbered `*` menu, a hint bar — and adds updates from GitHub and the look chosen in the phone's first-time setup.
+[Nine suite](https://nine.furrer.life). It keeps upstream's look — one column of plain text on black, a numbered `*` menu, a hint bar — and adds the look chosen in the phone's first-time setup.
 
 ## Features
 
@@ -17,13 +17,14 @@ P9 is [NineTailsFlip](https://github.com/NineTailsFlip)'s fork of P9 from Timo F
 - The incoming-call and in-call screens: answer, reject, silence; mute, speaker, hold, keypad
   (DTMF), end.
 - Works as the phone's default dialer.
-- Ours: updates from GitHub Releases, the look chosen in the phone's first-time setup.
+- Ours: the look chosen in the phone's first-time setup.
 
 ## Installation
 
-Download the APK from [Releases](https://github.com/NineTailsFlip/p9/releases/latest) and
-install it and make it the default phone app. After that P9 checks for a new release once a day and offers it; Android asks
-you to confirm each update. Settings → Updates turns the check off or runs it now.
+Download the APK from [Releases](https://github.com/NineTailsFlip/p9/releases/latest),
+install it and make it the default phone app. On NineTailsFlip's LineageOS build, updates come
+through the phone's Settings → Updates, which updates every Nine app from one place; P9 only names
+its repository (`nine.update.repo` in its manifest).
 
 Our builds are `io.github.ninetailsflip.p9`, so they install next to the official P9
 (`life.furrer.p9`) instead of replacing it.
@@ -68,7 +69,7 @@ Releases are built by GitHub Actions from a `v<versionName>` tag — see
 | Path | What's there |
 |---|---|
 | `app/` | P9 itself (Kotlin package `life.furrer.p9`, kept from upstream so its changes merge cleanly) |
-| `nine-core/` | Git submodule: [nine-core](https://github.com/NineTailsFlip/nine-core) — the Nine suite's shared `core/` and `contacts/`, plus our `update/` |
+| `nine-core/` | Git submodule: [nine-core](https://github.com/NineTailsFlip/nine-core) — the Nine suite's shared `core/` and `contacts/`, plus our `update/` (the setup's look, and what the phone's Settings uses to update the apps) |
 | `scripts/` | `sync-upstream.sh`, `run.sh` |
 
 ## Staying in sync with upstream

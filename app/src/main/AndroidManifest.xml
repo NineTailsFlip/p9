@@ -42,6 +42,9 @@
         android:theme="@style/Theme.Nine"
         android:allowBackup="true">
 
+        <!-- The phone's Settings updates P9 from this repository's GitHub Releases. -->
+        <meta-data android:name="nine.update.repo" android:value="NineTailsFlip/p9" />
+
         <!-- P9's only launcher entry (decision 5, docs/p9-plan.md): the dialer. The DIAL intent
              filters are what make P9 eligible for RoleManager.ROLE_DIALER at all — the role is
              only offered to an app with both an ACTION_DIAL activity and an InCallService. -->
